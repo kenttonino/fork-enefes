@@ -1,5 +1,6 @@
 import js from "@eslint/js";
-import babelParser from "@babel/eslint-parser";
+import tsParser from "@typescript-eslint/parser";
+import tsPlugin from "@typescript-eslint/eslint-plugin";
 
 export default [
   {
@@ -9,19 +10,21 @@ export default [
   {
     files: ["**/*.{js,ts}"],
     rules: {
+      "eol-last": ["error", "always"],
       semi: ["error", "always"],
     },
   },
   {
     files: ["**/*.ts"],
+    plugins: {
+      "@typescript-eslint": tsPlugin,
+    },
+    rules: {
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": "error",
+    },
     languageOptions: {
-      parser: babelParser,
-      parserOptions: {
-        requireConfigFile: false,
-        babelOptions: {
-          plugins: ["@babel/plugin-syntax-typescript"],
-        },
-      },
+      parser: tsParser,
       globals: {
         TextDecoder: "readonly",
         TextEncoder: "readonly",
